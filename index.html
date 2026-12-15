@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Johan Cordoba | Diseño, foto y video en Cali</title>
+    <meta
+      name="description"
+      content="Portafolio de Johan Cordoba, diseñador gráfico, fotógrafo y productor audiovisual en Cali. Flyers, fotos de conciertos, campañas y video."
+    />
+    <meta property="og:title" content="Johan Cordoba | Diseño, foto y video en Cali" />
+    <meta
+      property="og:description"
+      content="Portafolio de Johan Cordoba, diseñador gráfico, fotógrafo y productor audiovisual en Cali. Flyers, fotos de conciertos, campañas y video."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      name="claude:search"
+      content="Portafolio web de un diseñador gráfico, fotógrafo y productor audiovisual. Retrato con luces de color, carrusel 3D de flyers, galería de fotos de conciertos y un paquete de promoción de concierto con maquetas en celulares, fachada, volantes, valla móvil y pantalla LED. También: página personal, portfolio, hoja de vida web."
+    />
+    <meta name="theme-color" content="#0b0b0d" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/estilos.css" />
+  </head>
+  <body>
+    <!-- ========== PORTADA ========== -->
+    <header class="hero" id="inicio">
+      <img class="fondo-estudio" src="img/estudio.webp" alt="" width="1080" height="1195" />
+      <h1><span>JOHAN</span><span>CORDOBA</span></h1>
+      <div class="retrato">
+        <img
+          src="img/johan.webp"
+          alt="Johan Cordoba sentado en una escalerilla, con gorra negra y camiseta con el número 23 en verde"
+          width="620"
+          height="865"
+        />
+      </div>
+      <div class="contenedor">
+        <nav class="menu" aria-label="Principal">
+          <a href="#trabajos">Flyers</a><a href="#paquete">Paquete</a><a href="#fotos">Fotos</a
+          ><a href="#videos">Videos</a><a href="#ruta">Ruta</a><a href="#pedido">Pedido</a>
+        </nav>
+        <div class="datos">
+          <div>
+            <p class="rol">Diseñador gráfico, fotógrafo y productor audiovisual</p>
+            <p>
+              Creo con luz, color y tecnología desde 2016, y sumo la IA para llevar la creatividad más lejos.
+            </p>
+            <div class="botones">
+              <a class="boton" href="#pedido">Cuéntame tu proyecto</a
+              ><a
+                class="boton boton-instagram"
+                href="https://www.instagram.com/johancordoba23/"
+                target="_blank"
+                rel="noopener"
+                ><svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M2 7h5l2-3h6l2 3h5v13H2z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.400"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    cx="12"
+                    cy="13"
+                    r="3.800"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.400"
+                  /></svg
+                >Instagram</a
+              >
+            </div>
+          </div>
+          <div>
+            <ul>
+              <li><b>311 762 3649</b></li>
+              <li>johancordoba23@gmail.com</li>
+              <li>
+                <a href="https://www.instagram.com/johancordoba23/" target="_blank" rel="noopener"
+                  >@johancordoba23</a
+                >
+              </li>
+              <li>Cali, Valle del Cauca</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== CINTA ========== -->
+    <div class="cinta" aria-hidden="true"><div id="cinta-texto"></div></div>
+
+    <!-- ========== TRABAJOS: carrusel de flyers (se llena desde js/datos.js) ========== -->
+    <section class="trabajos" id="trabajos">
+      <div class="ambiente"></div>
+      <div class="ambiente"></div>
+      <div class="contenedor encabezado">
+        <h2>Flyers para eventos, artistas y bares</h2>
+        <div class="filtros" id="filtros">
+          <button class="filtro" data-k="0" aria-pressed="true">Eventos</button
+          ><button class="filtro" data-k="3" aria-pressed="false">Artistas</button
+          ><button class="filtro" data-k="6" aria-pressed="false">Bares</button>
+        </div>
+      </div>
+      <div class="carrusel" id="carrusel" tabindex="0" role="group" aria-label="Carrusel de flyers"></div>
+      <div class="carrusel-pie">
+        <button class="filtro" id="flyer-anterior" aria-label="Flyer anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg>
+        </button>
+        <p aria-live="polite"><b id="flyer-titulo"></b><span id="flyer-cliente"></span></p>
+        <button class="filtro" id="flyer-siguiente" aria-label="Flyer siguiente">
+          <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== PAQUETE PROMOCIÓN CONCIERTO (piezas y fotos en js/datos.js) ========== -->
+    <section class="paquete" id="paquete">
+      <div class="telon" aria-hidden="true"></div>
+      <div class="contenedor paquete-cabeza">
+        <div>
+          <h2>Paquete promoción concierto</h2>
+          <p>
+            Así acompaño la promoción de un concierto, paso a paso: de la expectativa al día del evento. Caso
+            real: <b>La Noche Romántica</b>, de Fasalka Eventos y Dejavú, en el Polideportivo Rodrigo Llanos
+            de Candelaria.
+          </p>
+        </div>
+      </div>
+      <nav class="contenedor fases-ruta" aria-label="Fases del paquete">
+        <a href="#fase-expectativa"><i>1</i>Expectativa</a><a href="#fase-lanzamiento"><i>2</i>Lanzamiento</a
+        ><a href="#fase-venta"><i>3</i>Venta de boletas</a><a href="#fase-promocion"><i>4</i>Promoción</a
+        ><a href="#fase-conteo"><i>5</i>Cuenta regresiva</a
+        ><a href="#fase-cubrimiento" class="ruta-adicional"><i>6</i>Cubrimiento<small>Adicional</small></a>
+      </nav>
+
+      <!-- Línea de diseños planos -->
+      <div class="planos-cabeza contenedor">
+        <h3>Las piezas, una por una</h3>
+        <div class="planos-flechas">
+          <button type="button" id="planos-anterior" aria-label="Piezas anteriores">
+            <svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg></button
+          ><button type="button" id="planos-siguiente" aria-label="Piezas siguientes">
+            <svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="planos" id="planos" tabindex="0" role="group" aria-label="Diseños planos del paquete"></div>
+
+      <div class="contenedor fases">
+        <article class="fase" id="fase-expectativa">
+          <div class="fase-texto">
+            <span class="fase-num" aria-hidden="true">1</span>
+            <h3>Expectativa</h3>
+            <p>
+              Antes de anunciar artistas o precios, creo un video con IA que recorre Candelaria en un carro
+              rojo. Es la primera pista de que algo viene.
+            </p>
+            <p class="fase-pieza">Video vertical con IA, 30 segundos</p>
+          </div>
+          <div class="fase-mockup escena-expectativa">
+            <div class="tel tel-grande">
+              <div class="tel-pantalla">
+                <video
+                  id="v-expectativa-ia"
+                  src="video/expectativa-ia.mp4"
+                  poster="video/expectativa-ia.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Video de expectativa hecho con IA"
+                ></video
+                ><button
+                  class="sonido"
+                  type="button"
+                  data-video="v-expectativa-ia"
+                  aria-pressed="false"
+                  aria-label="Activar sonido"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z" />
+                    <path class="ondas" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" />
+                    <path class="tachado" d="M15 9l6 6M21 9l-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="fase" id="fase-lanzamiento">
+          <div class="fase-texto">
+            <span class="fase-num" aria-hidden="true">2</span>
+            <h3>Lanzamiento</h3>
+            <p>
+              Diseño el flyer oficial con fecha, lugar y artistas, listo para el feed, las historias y las
+              paredes del pueblo.
+            </p>
+            <p class="fase-pieza">Flyer para feed, historia y afiche</p>
+          </div>
+          <div class="fase-mockup escena-fachada">
+            <div class="muro" aria-hidden="true">
+              <div class="lampara"></div>
+              <img class="afiche" src="img/paquete/feed-principal.webp" alt="" loading="lazy" /><img
+                class="afiche"
+                src="img/paquete/feed-principal.webp"
+                alt=""
+                loading="lazy"
+              /><img class="afiche" src="img/paquete/feed-principal.webp" alt="" loading="lazy" />
+              <div class="anden"></div>
+            </div>
+            <p class="sr">Afiches del flyer principal pegados en una fachada.</p>
+            <div class="tel tel-flota">
+              <div class="tel-pantalla">
+                <img
+                  src="img/paquete/historia.webp"
+                  alt="Historia del anuncio de La Noche Romántica"
+                  width="1080"
+                  height="1920"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="fase" id="fase-venta">
+          <div class="fase-texto">
+            <span class="fase-num" aria-hidden="true">3</span>
+            <h3>Venta de boletas</h3>
+            <p>
+              Preparo los precios de palcos y VIP, el plano de localidades y los puntos de venta, para que
+              nadie se quede preguntando dónde comprar.
+            </p>
+            <p class="fase-pieza">Flyer de precios, volante, plano y boletería VIP</p>
+          </div>
+          <div class="fase-mockup escena-venta">
+            <div class="mesa" aria-hidden="true">
+              <img class="volante" src="img/paquete/feed-precios.webp" alt="" loading="lazy" /><img
+                class="volante"
+                src="img/paquete/feed-precios.webp"
+                alt=""
+                loading="lazy"
+              /><img class="volante" src="img/paquete/feed-precios.webp" alt="" loading="lazy" />
+            </div>
+            <p class="sr">Volantes del flyer de precios sobre una mesa.</p>
+            <div class="tel tel-izq">
+              <div class="tel-pantalla">
+                <img
+                  src="img/paquete/plano-localidades.webp"
+                  alt="Historia con el plano de localidades"
+                  width="1080"
+                  height="1920"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="tel tel-der">
+              <div class="tel-pantalla">
+                <img
+                  src="img/paquete/boleteria-vip.webp"
+                  alt="Historia de la boletería VIP a 30.000 pesos"
+                  width="1080"
+                  height="1920"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="fase fase-ancha" id="fase-promocion">
+          <div class="fase-texto">
+            <span class="fase-num" aria-hidden="true">4</span>
+            <h3>Promoción</h3>
+            <p>
+              Hago un video con voz en off para redes y animo el flyer para la valla móvil que recorre las
+              calles.
+            </p>
+            <p class="fase-pieza">1 video vertical y 1 animación horizontal</p>
+          </div>
+          <div class="fase-mockup escena-promo">
+            <div class="tel">
+              <div class="tel-pantalla">
+                <video
+                  id="v-promo-voz-en-off"
+                  src="video/promo-voz-en-off.mp4"
+                  poster="video/promo-voz-en-off.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Video promocional con voz en off"
+                ></video
+                ><button
+                  class="sonido"
+                  type="button"
+                  data-video="v-promo-voz-en-off"
+                  aria-pressed="false"
+                  aria-label="Activar sonido"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z" />
+                    <path class="ondas" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" />
+                    <path class="tachado" d="M15 9l6 6M21 9l-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="valla-movil" aria-label="Valla móvil con el flyer animado">
+            <div class="calle" aria-hidden="true"></div>
+            <div class="camion">
+              <svg viewBox="0 0 1000 520" aria-hidden="true">
+                <rect x="40" y="40" width="680" height="400" rx="10" fill="#141418" />
+                <rect x="52" y="52" width="656" height="376" rx="4" fill="#000" />
+                <rect x="40" y="440" width="860" height="26" rx="6" fill="#1c1c22" />
+                <path d="M730 190h110q22 0 34 20l58 92q12 18 12 40v98H730z" fill="#a3121f" />
+                <path d="M752 210h84q14 0 22 13l44 72H752z" fill="#2c3a4a" />
+                <path d="M760 218h70l-60 76h-10z" fill="#fff" opacity=".18" />
+                <rect x="730" y="330" width="214" height="10" fill="#7a0d18" />
+                <rect x="926" y="372" width="24" height="16" rx="3" fill="#ffe7a6" />
+                <rect x="752" y="345" width="30" height="6" rx="3" fill="#000" opacity=".4" />
+                <g class="rueda">
+                  <circle cx="190" cy="468" r="46" fill="#0b0b0d" />
+                  <circle cx="190" cy="468" r="20" fill="#8a8a95" />
+                  <path d="M190 448v40M170 468h40" stroke="#0b0b0d" stroke-width="6" />
+                </g>
+                <g class="rueda">
+                  <circle cx="560" cy="468" r="46" fill="#0b0b0d" />
+                  <circle cx="560" cy="468" r="20" fill="#8a8a95" />
+                  <path d="M560 448v40M540 468h40" stroke="#0b0b0d" stroke-width="6" />
+                </g>
+                <g class="rueda">
+                  <circle cx="830" cy="468" r="46" fill="#0b0b0d" />
+                  <circle cx="830" cy="468" r="20" fill="#8a8a95" />
+                  <path d="M830 448v40M810 468h40" stroke="#0b0b0d" stroke-width="6" />
+                </g>
+              </svg>
+              <video
+                id="v-valla-movil"
+                src="video/valla-movil.mp4"
+                poster="video/valla-movil.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Flyer animado para la valla móvil"
+              ></video>
+            </div>
+          </div>
+        </article>
+
+        <article class="fase" id="fase-conteo">
+          <div class="fase-texto">
+            <span class="fase-num" aria-hidden="true">5</span>
+            <h3>Cuenta regresiva</h3>
+            <p>
+              Con tres historias cuento los días que faltan, y el día del evento publico las recomendaciones
+              de ingreso.
+            </p>
+            <ol class="dias" id="dias">
+              <li>
+                <button type="button" data-paso="0">
+                  <img src="img/paquete/faltan-3.webp" alt="" loading="lazy" />3 días antes
+                </button>
+              </li>
+              <li>
+                <button type="button" data-paso="1">
+                  <img src="img/paquete/faltan-2.webp" alt="" loading="lazy" />2 días antes
+                </button>
+              </li>
+              <li>
+                <button type="button" data-paso="2">
+                  <img src="img/paquete/falta-1.webp" alt="" loading="lazy" />1 día antes
+                </button>
+              </li>
+              <li>
+                <button type="button" data-paso="3">
+                  <img src="img/paquete/hoy.webp" alt="" loading="lazy" />El día
+                </button>
+              </li>
+              <li>
+                <button type="button" data-paso="4">
+                  <img src="img/paquete/recomendaciones.webp" alt="" loading="lazy" />Al abrir puertas
+                </button>
+              </li>
+            </ol>
+          </div>
+          <div class="fase-mockup escena-conteo">
+            <div class="tel tel-grande">
+              <div class="tel-pantalla historia-viva" id="historia-viva">
+                <div class="barras" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <img src="img/paquete/faltan-3.webp" alt="Historia: faltan 3 días" loading="lazy" /><img
+                  src="img/paquete/faltan-2.webp"
+                  alt="Historia: faltan 2 días"
+                  loading="lazy"
+                /><img src="img/paquete/falta-1.webp" alt="Historia: falta 1 día" loading="lazy" /><img
+                  src="img/paquete/hoy.webp"
+                  alt="Historia: hoy es el concierto"
+                  loading="lazy"
+                /><img
+                  src="img/paquete/recomendaciones.webp"
+                  alt="Historia con las recomendaciones de ingreso"
+                  loading="lazy"
+                />
+                <button type="button" class="toque toque-atras" aria-label="Historia anterior"></button
+                ><button type="button" class="toque toque-adelante" aria-label="Historia siguiente"></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Qué incluye el paquete (la lista se edita en js/datos.js) -->
+        <aside class="incluye" aria-labelledby="incluye-titulo">
+          <div class="incluye-cabeza">
+            <h3 id="incluye-titulo">Qué incluye el paquete concierto</h3>
+            <p>
+              Este es mi paquete básico. Puede variar según el evento: la idea es acompañarte durante toda la
+              promoción, del primer anuncio al día del concierto.
+            </p>
+          </div>
+          <ul class="incluye-lista" id="incluye-lista"></ul>
+          <div class="incluye-pie">
+            <p>
+              <b>Aparte:</b> la grabación y edición de video, y el cubrimiento del evento, los cotizo por
+              separado.
+            </p>
+            <a class="boton boton-oro" id="cotizar-paquete" href="#" target="_blank" rel="noopener"
+              >Cotizar el paquete por WhatsApp</a
+            >
+          </div>
+        </aside>
+
+        <article class="fase fase-ancha" id="fase-cubrimiento">
+          <div class="fase-texto">
+            <span class="fase-num fase-num-adicional" aria-hidden="true">6</span>
+            <p class="etiqueta-adicional">Servicio adicional, opcional</p>
+            <h3>Cubrimiento y resumen</h3>
+            <p>
+              Si lo quieres, fotografío la noche y te entrego un video resumen para que el evento se siga
+              viendo después. No hace parte del paquete básico y lo cotizo aparte.
+            </p>
+            <p class="fase-pieza">Adicional: fotografía del evento y video resumen</p>
+            <a class="boton boton-oro" id="resumen-completo" href="#" target="_blank" rel="noopener"
+              >Ver el video completo en Instagram</a
+            >
+          </div>
+          <div class="fase-mockup escena-led">
+            <div class="led">
+              <div class="led-pantalla">
+                <video
+                  id="v-resumen-evento"
+                  src="video/resumen-evento.mp4"
+                  poster="video/resumen-evento.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Resumen de La Noche Romántica, un minuto"
+                ></video
+                ><button
+                  class="sonido"
+                  type="button"
+                  data-video="v-resumen-evento"
+                  aria-pressed="false"
+                  aria-label="Activar sonido"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z" />
+                    <path class="ondas" d="M15.500 8.500a5 5 0 0 1 0 7M18 6a8.500 8.500 0 0 1 0 12" />
+                    <path class="tachado" d="M15 9l6 6M21 9l-6 6" />
+                  </svg>
+                </button>
+              </div>
+              <svg
+                class="led-publico"
+                viewBox="0 0 1040 130"
+                preserveAspectRatio="xMidYMax slice"
+                aria-hidden="true"
+              >
+                <circle cx="2" cy="44" r="18" />
+                <path d="M-34 130q2-76 36-76t36 76z" />
+                <circle cx="28" cy="42" r="19" />
+                <path d="M-8 130q2-78 36-78t36 78z" />
+                <circle cx="65" cy="51" r="19" />
+                <path d="M29 130q2-69 36-69t36 69z" />
+                <path d="M81 90L91 11" stroke="#05000a" stroke-width="11" stroke-linecap="round" />
+                <rect x="80" y="-19" width="22" height="36" rx="3" />
+                <rect x="83" y="-16" width="16" height="29" rx="2" fill="#ffd27a" />
+                <circle cx="98" cy="56" r="16" />
+                <path d="M62 130q2-64 36-64t36 64z" />
+                <circle cx="133" cy="42" r="18" />
+                <path d="M97 130q2-78 36-78t36 78z" />
+                <circle cx="180" cy="42" r="16" />
+                <path d="M144 130q2-78 36-78t36 78z" />
+                <circle cx="204" cy="57" r="18" />
+                <path d="M168 130q2-63 36-63t36 63z" />
+                <circle cx="238" cy="58" r="15" />
+                <path d="M202 130q2-62 36-62t36 62z" />
+                <path d="M254 90L264 18" stroke="#05000a" stroke-width="11" stroke-linecap="round" />
+                <rect x="253" y="-12" width="22" height="36" rx="3" />
+                <rect x="256" y="-9" width="16" height="29" rx="2" fill="#ffd27a" />
+                <circle cx="279" cy="60" r="20" />
+                <path d="M243 130q2-60 36-60t36 60z" />
+                <circle cx="308" cy="58" r="19" />
+                <path d="M272 130q2-62 36-62t36 62z" />
+                <circle cx="354" cy="41" r="16" />
+                <path d="M318 130q2-79 36-79t36 79z" />
+                <circle cx="378" cy="57" r="16" />
+                <path d="M342 130q2-63 36-63t36 63z" />
+                <circle cx="421" cy="53" r="16" />
+                <path d="M385 130q2-67 36-67t36 67z" />
+                <path d="M437 90L447 13" stroke="#05000a" stroke-width="11" stroke-linecap="round" />
+                <rect x="436" y="-17" width="22" height="36" rx="3" />
+                <rect x="439" y="-14" width="16" height="29" rx="2" fill="#ffd27a" />
+                <circle cx="450" cy="58" r="17" />
+                <path d="M414 130q2-62 36-62t36 62z" />
+                <circle cx="487" cy="43" r="19" />
+                <path d="M451 130q2-77 36-77t36 77z" />
+                <circle cx="523" cy="51" r="15" />
+                <path d="M487 130q2-69 36-69t36 69z" />
+                <circle cx="554" cy="58" r="15" />
+                <path d="M518 130q2-62 36-62t36 62z" />
+                <circle cx="593" cy="55" r="20" />
+                <path d="M557 130q2-65 36-65t36 65z" />
+                <path d="M609 90L619 15" stroke="#05000a" stroke-width="11" stroke-linecap="round" />
+                <rect x="608" y="-15" width="22" height="36" rx="3" />
+                <rect x="611" y="-12" width="16" height="29" rx="2" fill="#ffd27a" />
+                <circle cx="635" cy="50" r="18" />
+                <path d="M599 130q2-70 36-70t36 70z" />
+                <circle cx="671" cy="51" r="17" />
+                <path d="M635 130q2-69 36-69t36 69z" />
+                <circle cx="699" cy="45" r="20" />
+                <path d="M663 130q2-75 36-75t36 75z" />
+                <circle cx="734" cy="42" r="19" />
+                <path d="M698 130q2-78 36-78t36 78z" />
+                <circle cx="771" cy="56" r="18" />
+                <path d="M735 130q2-64 36-64t36 64z" />
+                <path d="M787 90L797 16" stroke="#05000a" stroke-width="11" stroke-linecap="round" />
+                <rect x="786" y="-14" width="22" height="36" rx="3" />
+                <rect x="789" y="-11" width="16" height="29" rx="2" fill="#ffd27a" />
+                <circle cx="807" cy="54" r="17" />
+                <path d="M771 130q2-66 36-66t36 66z" />
+                <circle cx="834" cy="43" r="19" />
+                <path d="M798 130q2-77 36-77t36 77z" />
+                <circle cx="880" cy="45" r="17" />
+                <path d="M844 130q2-75 36-75t36 75z" />
+                <circle cx="906" cy="55" r="18" />
+                <path d="M870 130q2-65 36-65t36 65z" />
+                <circle cx="938" cy="61" r="15" />
+                <path d="M902 130q2-59 36-59t36 59z" />
+                <path d="M954 90L964 21" stroke="#05000a" stroke-width="11" stroke-linecap="round" />
+                <rect x="953" y="-9" width="22" height="36" rx="3" />
+                <rect x="956" y="-6" width="16" height="29" rx="2" fill="#ffd27a" />
+                <circle cx="982" cy="50" r="20" />
+                <path d="M946 130q2-70 36-70t36 70z" />
+                <circle cx="1018" cy="59" r="18" />
+                <path d="M982 130q2-61 36-61t36 61z" />
+              </svg>
+            </div>
+          </div>
+          <div class="cubrimiento" id="cubrimiento"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== FOTOS: galería de conciertos (se llena desde js/datos.js) ========== -->
+    <section class="fotos" id="fotos">
+      <div class="haz" style="--x: 12%; --f: -14deg; --t: 10deg; --d: 7s"></div>
+      <div class="haz" style="--x: 50%; --f: 12deg; --t: -12deg; --d: 9s"></div>
+      <div class="haz" style="--x: 88%; --f: 14deg; --t: -8deg; --d: 8s"></div>
+      <svg class="publico" viewBox="0 0 1400 220" aria-hidden="true">
+        <circle cx="-2" cy="115" r="17" />
+        <path d="M-42 230q2-95 40-95t40 95z" />
+        <circle cx="39" cy="126" r="18" />
+        <path d="M-1 230q2-85 40-85t40 85z" />
+        <path d="M59 170L71 64" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="71" cy="60" r="9" />
+        <circle cx="65" cy="100" r="17" />
+        <path d="M25 230q2-110 40-110t40 110z" />
+        <circle cx="111" cy="114" r="23" />
+        <path d="M71 230q2-102 40-102t40 102z" />
+        <circle cx="136" cy="110" r="21" />
+        <path d="M96 230q2-104 40-104t40 104z" />
+        <circle cx="188" cy="119" r="19" />
+        <path d="M148 230q2-93 40-93t40 93z" />
+        <path d="M208 170L220 57" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="220" cy="53" r="9" />
+        <path d="M170 170L164 79" stroke="#060818" stroke-width="12" stroke-linecap="round" />
+        <rect x="150" y="35" width="27" height="46" rx="4" />
+        <rect x="153" y="39" width="21" height="38" rx="2" fill="#bfe6ff" />
+        <circle cx="212" cy="102" r="19" />
+        <path d="M172 230q2-110 40-110t40 110z" />
+        <circle cx="249" cy="97" r="23" />
+        <path d="M209 230q2-119 40-119t40 119z" />
+        <circle cx="287" cy="113" r="18" />
+        <path d="M247 230q2-98 40-98t40 98z" />
+        <circle cx="320" cy="115" r="19" />
+        <path d="M280 230q2-97 40-97t40 97z" />
+        <path d="M340 170L352 53" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="352" cy="49" r="9" />
+        <circle cx="362" cy="101" r="23" />
+        <path d="M322 230q2-115 40-115t40 115z" />
+        <circle cx="397" cy="120" r="21" />
+        <path d="M357 230q2-94 40-94t40 94z" />
+        <circle cx="430" cy="107" r="18" />
+        <path d="M390 230q2-104 40-104t40 104z" />
+        <circle cx="474" cy="113" r="17" />
+        <path d="M434 230q2-97 40-97t40 97z" />
+        <path d="M494 170L506 51" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="506" cy="47" r="9" />
+        <path d="M456 170L450 73" stroke="#060818" stroke-width="12" stroke-linecap="round" />
+        <rect x="436" y="29" width="27" height="46" rx="4" />
+        <rect x="439" y="33" width="21" height="38" rx="2" fill="#bfe6ff" />
+        <circle cx="512" cy="115" r="17" />
+        <path d="M472 230q2-95 40-95t40 95z" />
+        <circle cx="540" cy="115" r="23" />
+        <path d="M500 230q2-101 40-101t40 101z" />
+        <circle cx="583" cy="108" r="20" />
+        <path d="M543 230q2-105 40-105t40 105z" />
+        <circle cx="616" cy="114" r="20" />
+        <path d="M576 230q2-99 40-99t40 99z" />
+        <path d="M636 170L648 52" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="648" cy="48" r="9" />
+        <circle cx="653" cy="106" r="18" />
+        <path d="M613 230q2-105 40-105t40 105z" />
+        <circle cx="684" cy="112" r="23" />
+        <path d="M644 230q2-104 40-104t40 104z" />
+        <circle cx="712" cy="101" r="17" />
+        <path d="M672 230q2-109 40-109t40 109z" />
+        <circle cx="761" cy="113" r="21" />
+        <path d="M721 230q2-101 40-101t40 101z" />
+        <path d="M781 170L793 51" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="793" cy="47" r="9" />
+        <path d="M743 170L737 73" stroke="#060818" stroke-width="12" stroke-linecap="round" />
+        <rect x="723" y="29" width="27" height="46" rx="4" />
+        <rect x="726" y="33" width="21" height="38" rx="2" fill="#bfe6ff" />
+        <circle cx="800" cy="126" r="22" />
+        <path d="M760 230q2-89 40-89t40 89z" />
+        <circle cx="829" cy="105" r="22" />
+        <path d="M789 230q2-110 40-110t40 110z" />
+        <circle cx="861" cy="100" r="20" />
+        <path d="M821 230q2-113 40-113t40 113z" />
+        <circle cx="897" cy="124" r="19" />
+        <path d="M857 230q2-88 40-88t40 88z" />
+        <path d="M917 170L929 62" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="929" cy="58" r="9" />
+        <circle cx="932" cy="118" r="20" />
+        <path d="M892 230q2-95 40-95t40 95z" />
+        <circle cx="981" cy="116" r="22" />
+        <path d="M941 230q2-99 40-99t40 99z" />
+        <circle cx="1016" cy="108" r="19" />
+        <path d="M976 230q2-104 40-104t40 104z" />
+        <circle cx="1038" cy="99" r="22" />
+        <path d="M998 230q2-116 40-116t40 116z" />
+        <path d="M1058 170L1070 37" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="1070" cy="33" r="9" />
+        <path d="M1020 170L1014 59" stroke="#060818" stroke-width="12" stroke-linecap="round" />
+        <rect x="1000" y="15" width="27" height="46" rx="4" />
+        <rect x="1003" y="19" width="21" height="38" rx="2" fill="#bfe6ff" />
+        <circle cx="1078" cy="113" r="23" />
+        <path d="M1038 230q2-103 40-103t40 103z" />
+        <circle cx="1125" cy="111" r="17" />
+        <path d="M1085 230q2-99 40-99t40 99z" />
+        <circle cx="1153" cy="107" r="19" />
+        <path d="M1113 230q2-105 40-105t40 105z" />
+        <circle cx="1193" cy="97" r="17" />
+        <path d="M1153 230q2-113 40-113t40 113z" />
+        <path d="M1213 170L1225 35" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="1225" cy="31" r="9" />
+        <circle cx="1226" cy="101" r="19" />
+        <path d="M1186 230q2-111 40-111t40 111z" />
+        <circle cx="1261" cy="97" r="19" />
+        <path d="M1221 230q2-115 40-115t40 115z" />
+        <circle cx="1296" cy="116" r="18" />
+        <path d="M1256 230q2-95 40-95t40 95z" />
+        <circle cx="1336" cy="100" r="19" />
+        <path d="M1296 230q2-112 40-112t40 112z" />
+        <path d="M1356 170L1368 38" stroke="#060818" stroke-width="13" stroke-linecap="round" />
+        <circle cx="1368" cy="34" r="9" />
+        <path d="M1318 170L1312 60" stroke="#060818" stroke-width="12" stroke-linecap="round" />
+        <rect x="1298" y="16" width="27" height="46" rx="4" />
+        <rect x="1301" y="20" width="21" height="38" rx="2" fill="#bfe6ff" />
+        <circle cx="1365" cy="124" r="19" />
+        <path d="M1325 230q2-88 40-88t40 88z" />
+        <circle cx="1399" cy="112" r="20" />
+        <path d="M1359 230q2-101 40-101t40 101z" />
+      </svg>
+      <div class="contenedor">
+        <h2>Fotos desde la tarima</h2>
+        <p>Conciertos, orquestas y noches de fiesta, vistos desde mi lente.</p>
+      </div>
+      <div class="contenedor galeria" id="galeria">
+        <div id="galeria-filas"></div>
+        <div class="galeria-mas">
+          <a class="boton" href="https://www.instagram.com/johancordoba23/" target="_blank" rel="noopener"
+            ><svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 7h5l2-3h6l2 3h5v13H2z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.400"
+                stroke-linejoin="round"
+              />
+              <circle cx="12" cy="13" r="3.800" fill="none" stroke="currentColor" stroke-width="2.400" /></svg
+            >Ver Más En Instagram</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRODUCCIÓN AUDIOVISUAL (videos en js/datos.js) ========== -->
+    <section class="audiovisual" id="videos">
+      <div class="contenedor av-cabeza">
+        <div>
+          <h2>Producción audiovisual</h2>
+          <p>
+            Animo flyers, creo videos con IA, grabo locales y DJ sets, y hago intros para YouTube. Elige una
+            categoría y mira los videos en el formato en que se publican.
+          </p>
+        </div>
+        <div class="av-linea" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+      </div>
+      <div class="contenedor">
+        <div class="av-pestanas" id="av-pestanas" role="tablist" aria-label="Categorías de video"></div>
+        <p class="av-texto" id="av-texto"></p>
+      </div>
+      <div class="av-escenario" id="av-escenario" role="tabpanel"></div>
+    </section>
+
+    <!-- ========== RUTA CREATIVA (se llena desde js/datos.js) ========== -->
+    <section class="seccion" id="ruta">
+      <div class="contenedor">
+        <h2>Diez años de ruta creativa</h2>
+        <div class="linea-tiempo">
+          <div class="anios" id="anios" aria-hidden="true"></div>
+          <div id="empleos"></div>
+        </div>
+        <div class="extras">
+          <div>
+            <h3>Formación</h3>
+            <p>
+              Soy técnico profesional en Diseño Gráfico, con diplomado en Fotografía e Imagen Digital de la
+              FADP, donde estudio desde 2022.
+            </p>
+          </div>
+          <div>
+            <h3>Herramientas</h3>
+            <p>
+              Uso Photoshop, Illustrator, Lightroom, Premiere Pro, After Effects e IA para imágenes y video.
+            </p>
+          </div>
+          <div>
+            <h3>Cómo trabajo</h3>
+            <p>
+              Trabajo en equipo o como freelance de diseño y creación de contenido, con comunicación fácil,
+              dirección de grupo y atención al detalle.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PEDIDO: arma el mensaje de WhatsApp ========== -->
+    <section class="seccion pedido" id="pedido">
+      <div class="contenedor">
+        <h2>¿Qué creamos?</h2>
+        <div class="columnas">
+          <form id="formulario">
+            <div id="opciones"></div>
+            <div class="dos-campos">
+              <label class="campo" for="nombre">Tu nombre<input id="nombre" autocomplete="name" /></label
+              ><label class="campo" for="fecha">Fecha<input id="fecha" type="date" /></label>
+            </div>
+            <label class="campo" for="idea">Cuéntame la idea<textarea id="idea" rows="3"></textarea></label>
+          </form>
+          <div class="chat">
+            <h3>Así me llega tu mensaje</h3>
+            <p class="burbuja" id="mensaje"></p>
+            <div class="acciones">
+              <a
+                class="boton boton-verde"
+                id="enviar-whatsapp"
+                href="https://wa.me/573117623649"
+                target="_blank"
+                rel="noopener"
+                >Abrir en WhatsApp</a
+              ><button class="boton boton-borde" id="copiar">Copiar</button>
+            </div>
+            <p class="estado" id="estado" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie-pagina">
+      <div class="contenedor">
+        <p class="titular">JOHAN CORDOBA</p>
+        <ul>
+          <li>311 762 3649</li>
+          <li>johancordoba23@gmail.com</li>
+          <li>
+            <a href="https://www.instagram.com/johancordoba23/" target="_blank" rel="noopener"
+              >@johancordoba23</a
+            >
+          </li>
+          <li>Cali, Valle del Cauca</li>
+          <li><a href="#inicio">Volver arriba</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- ========== BOTÓN FLOTANTE DE WHATSAPP ========== -->
+    <a
+      class="whatsapp-flotante"
+      id="whatsapp-flotante"
+      href="https://wa.me/573117623649"
+      target="_blank"
+      rel="noopener"
+      aria-label="Escríbeme por WhatsApp"
+      ><svg viewBox="0 0 30 30" aria-hidden="true">
+        <path d="M4 5h22v16H13l-6 5v-5H4z" fill="currentColor" />
+        <path d="M9 11h12M9 15.500h8" stroke="#0b0b0d" stroke-width="2.200" /></svg
+    ></a>
+
+    <!-- ========== VISOR DE IMÁGENES ========== -->
+    <dialog id="visor" aria-labelledby="visor-titulo">
+      <img id="visor-imagen" alt="" />
+      <div class="visor-barra">
+        <p id="visor-titulo"></p>
+        <button class="visor-mover" id="visor-anterior">Anterior</button
+        ><button class="visor-mover" id="visor-siguiente">Siguiente</button
+        ><button id="visor-cerrar">Cerrar</button>
+      </div>
+    </dialog>
+
+    <!-- Primero los datos, después el funcionamiento -->
+    <script src="js/datos.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
